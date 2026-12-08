@@ -1,0 +1,24 @@
+# Python virtual environment
+.venv/
+venv/
+.shu-venv/
+shu-venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Allow the example template
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE files
+.vscode/

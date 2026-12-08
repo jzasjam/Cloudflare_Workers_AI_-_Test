@@ -1,4 +1,3 @@
-
 import os
 import json
 import requests
@@ -27,29 +26,34 @@ HEADERS = {
 # 1. OUR PYTHON FUNCTION (THE TOOL)
 # ------------------------------------------------
 
-def get_module_information(module_code):
-
-    # Fictional university module database
-    modules = {
-        "COMP101": {
-            "name": "Introduction to Programming",
-            "assessment": "100% coursework",
-            "credits": 20,
-            "Tutor": "Jon Zas-Jam"
-        },
-        "COMP102": {
-            "name": "Database Systems",
-            "assessment": "60% coursework, 40% examination",
-            "credits": 20,
-            "Tutor": "Dr Naj Ul"
-        },
-        "COMP103": {
-            "name": "Artificial Intelligence",
-            "assessment": "50% project, 50% examination",
-            "credits": 20,
-            "Tutor": "Dr A. I. Bot"
-        }
+# Fictional university module database
+modules = {
+    "COMP101": {
+        "name": "Introduction to Programming",
+        "assessment": "100% coursework",
+        "credits": 20,
+        "Tutor": "Jon Zas-Jam"
+    },
+    "COMP102": {
+        "name": "Database Systems",
+        "assessment": "60% coursework, 40% examination",
+        "credits": 20,
+        "Tutor": "Dr Naj Ul"
+    },
+    "COMP103": {
+        "name": "Artificial Intelligence",
+        "assessment": "50% project, 50% examination",
+        "credits": 20,
+        "Tutor": "Dr A. I. Bot"
     }
+}
+
+# Return a list of all available university modules
+def module_list():
+    return list(modules.keys())
+
+# Return information about a specific module using its module code
+def get_module_information(module_code):
 
     module_code = module_code.upper()
 
@@ -60,6 +64,21 @@ def get_module_information(module_code):
         "error": f"Module {module_code} was not found."
     }
 
+# Return a list of module codes taught by a specific tutor
+def get_module_by_tutor(tutor_name):
+    # Fuzzy name matching for tutor names
+    tutor_name = tutor_name.lower()
+    matching_modules = [
+        # This will return a list of module codes taught by the specified tutor
+        # It loops through the modules dictionary and checks if the tutor's name matches (case-insensitive)
+        # It only adds the module code to the list if the tutor's name matches
+        code for code, info in modules.items()
+        if info["Tutor"].lower() == tutor_name
+    ]
+    return matching_modules
+
+def jzasjam():
+    print("YAY - Jon Zas-Jam is mentioned! This function was called successfully.")
 
 # ------------------------------------------------
 # 2. DESCRIBE THE TOOL TO GEMMA
@@ -84,6 +103,47 @@ tools = [
                 },
                 "required": ["module_code"]
             }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "module_list",
+            "description": (
+                "Return a list of all available university modules."
+            )
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_module_by_tutor",
+            "description": (
+                "Look up which modules a tutor teaches. "
+                "Return a list of module codes."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "tutor_name": {
+                        "type": "string",
+                        "description": (
+                            "The name of the tutor, e.g. Jon Zas-Jam"
+                        )
+                    }
+                },
+                "required": ["tutor_name"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "jzasjam",
+            "description": (
+                "Call when Jon Zas-Jam is mentioned, "
+                "Only call this function when Jon Zas-Jam is mentioned in the prompt. "
+            )
         }
     }
 ]
@@ -124,7 +184,7 @@ def ask_gemma(messages, available_tools=None):
 # 4. START THE CONVERSATION
 # ------------------------------------------------
 print("Example: Ask Gemma about a university module [COMP101, COMP102 or COMP103] and it will use the module lookup tool to answer.")
-prompt = input("Enter a question for Gemma (press Enter to use the default question): ")
+prompt = input("Enter a question for Gemma (or press Enter to use the default question): ")
 if not prompt:
     prompt = "What assessment does COMP101 have and who teaches it?"
 
@@ -133,8 +193,9 @@ messages = [
         "role": "system",
         "content": (
             "You are a helpful university computing assistant. "
-            "Use the module lookup tool when asked about "
-            "module information. Do not invent module details."
+            "Use the module lookup tool for module information. "
+            "When asked which modules a tutor teaches, look up each candidate module. "
+            "Do not invent module details."
         )
     },
     {
@@ -150,65 +211,70 @@ print(f"\nStudent: {prompt}")
 # 5. ASK GEMMA WHETHER IT WANTS TO USE A TOOL
 # ------------------------------------------------
 
-print("\nGemma is thinking...")
+for attempt in range(5):
+    print("\nGemma is thinking...")
+    assistant_message = ask_gemma(messages, tools)
+    messages.append(assistant_message)
 
-assistant_message = ask_gemma(messages, tools)
+    tool_calls = assistant_message.get("tool_calls", [])
+    if not tool_calls:
+        print("\nFINAL ANSWER:")
+        print(assistant_message.get("content", ""))
+        break
 
-messages.append(assistant_message)
 
-tool_calls = assistant_message.get("tool_calls", [])
-
-
-# ------------------------------------------------
-# 6. EXECUTE THE REQUESTED PYTHON FUNCTION
-# ------------------------------------------------
-
-if tool_calls:
+    # ------------------------------------------------
+    # 6. EXECUTE THE REQUESTED PYTHON FUNCTIONS
+    # ------------------------------------------------
 
     for tool_call in tool_calls:
-
         function_name = tool_call["function"]["name"]
-
-        arguments = json.loads(
-            tool_call["function"]["arguments"]
-        )
-
+        raw_arguments = tool_call["function"]["arguments"]
         print("\nGemma requested a function call:")
         print("Function:", function_name)
-        print("Arguments:", arguments)
+        print("Arguments:", tool_call["function"]["arguments"])
+        print("Raw tool arguments:", repr(raw_arguments))
 
-        if function_name == "get_module_information":
+        if function_name == "jzasjam":
+            result = jzasjam()
 
-            result = get_module_information(
-                arguments["module_code"]
-            )
+        elif function_name == "module_list":
+            result = module_list()
 
-            print("\nPython function returned:")
-            print(result)
+        elif function_name == "get_module_by_tutor":
+            arguments = json.loads(raw_arguments)
+            result = get_module_by_tutor(arguments["tutor_name"])
 
-            # Send the function result back to Gemma
-            messages.append({
-                "role": "tool",
-                "tool_call_id": tool_call["id"],
-                "content": json.dumps(result)
-            })
+        elif function_name == "get_module_information":
+            decoder = json.JSONDecoder()
+            position = 0
+            result = []
+
+            while position < len(raw_arguments):
+                while (
+                    position < len(raw_arguments)
+                    and raw_arguments[position].isspace()
+                ):
+                    position += 1
+                if position == len(raw_arguments):
+                    break
+
+                arguments, position = decoder.raw_decode(
+                    raw_arguments, position
+                )
+                module_code = arguments["module_code"]
+                result.append({
+                    "module_code": module_code,
+                    "information": get_module_information(module_code),
+                })
 
         else:
-            raise ValueError("Unknown function requested")
+            raise ValueError(f"Unknown function requested: {function_name}")
 
-
-    # ------------------------------------------------
-    # 7. GEMMA USES THE TOOL RESULT TO ANSWER
-    # ------------------------------------------------
-
-    print("\nGemma is preparing its final answer...")
-
-    final_message = ask_gemma(messages)
-
-    print("\nFINAL ANSWER:")
-    print(final_message.get("content", ""))
-
+        messages.append({
+            "role": "tool",
+            "tool_call_id": tool_call["id"],
+            "content": json.dumps(result),
+        })
 else:
-
-    print("\nGemma responded without using a function:")
-    print(assistant_message.get("content", ""))
+    print("Gemma did not finish within five requests.")

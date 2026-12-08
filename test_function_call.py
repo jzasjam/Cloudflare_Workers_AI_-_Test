@@ -37,13 +37,13 @@ def get_module_information(module_code):
             "credits": 20,
             "Tutor": "Jon Zas-Jam"
         },
-        "COMP202": {
+        "COMP102": {
             "name": "Database Systems",
             "assessment": "60% coursework, 40% examination",
             "credits": 20,
             "Tutor": "Dr Naj Ul"
         },
-        "COMP303": {
+        "COMP103": {
             "name": "Artificial Intelligence",
             "assessment": "50% project, 50% examination",
             "credits": 20,
@@ -123,6 +123,10 @@ def ask_gemma(messages, available_tools=None):
 # ------------------------------------------------
 # 4. START THE CONVERSATION
 # ------------------------------------------------
+print("Example: Ask Gemma about a university module [COMP101, COMP102 or COMP103] and it will use the module lookup tool to answer.")
+prompt = input("Enter a question for Gemma (press Enter to use the default question): ")
+if not prompt:
+    prompt = "What assessment does COMP101 have and who teaches it?"
 
 messages = [
     {
@@ -135,11 +139,11 @@ messages = [
     },
     {
         "role": "user",
-        "content": "What assessment does COMP101 have and who teaches it?"
+        "content": prompt
     }
 ]
 
-print("\nStudent: What assessment does COMP101 have and who teaches it?")
+print(f"\nStudent: {prompt}")
 
 
 # ------------------------------------------------

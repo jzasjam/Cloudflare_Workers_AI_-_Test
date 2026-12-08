@@ -88,7 +88,7 @@ tools = [
             "name": "get_module_information",
             "description": (
                 "Look up university module information, "
-                "including its name, assessment, tutor and credits."
+                "including its name, assessment, tutor, start date, and credits."
             ),
             "parameters": {
                 "type": "object",
@@ -133,7 +133,7 @@ tools = [
             "description": (
                 "Return a list of all available university modules."
                 "Each module is represented by its code."
-                "Code can be used to look up module name, assessment, tutor and credits."
+                "Code can be used to look up module name, assessment, tutor, start date and credits."
                 "If asked which modules a tutor teaches, don't stop at first name match, "
                 "return all modules taught by that tutor or tutors with requested name."
                 "eg: If asked which modules Jon teaches, return both COMP101 and COMP104."

@@ -1,59 +1,51 @@
 
 
-1. Create Virtual Environment
+## 1. Create Virtual Environment
 
-> `python -m venv .venv` or `py -m venv .venv`
+> `python -m venv .venv`
 
 
-2. Activate Virtual Environment
+## 2. Activate Virtual Environment
 
 > `./.venv/Scripts/activate`
 
 
-3. Install required Python packages
+## 3. Install required Python packages
 
-> `python -m pip install requests python-dotenv`
+> `pip install -r requirements.txt`
+
+or
+
+> `pip install requests`
+
+> `pip install python-dotenv`
 
 
-4. Create a Cloudflare account at https://dash.cloudflare.com/sign-up
+## 4. Create a Cloudflare account and Workers AI API Token
+1. Register/log in at https://dash.cloudflare.com/sign-up
+2. Select **'AI > Workers AI'** in the left-hand menu
+3. Click the **'REST API'** button at the top right
+4. Click to **'Create a Workers AI API Token'**
+5. **Copy the API Token** along with the **Account ID**
 
-5. Create new file `.env`
+## 5. Create new file `.env` with content as below (replacing values)
 
 ``` 
 CLOUDFLARE_API_TOKEN=your_actual_token
 CLOUDFLARE_ACCOUNT_ID=your_actual_account_id
 ```
 
-6. Create new file `.gitignore`
+## 6. Run and see console details/instructions... 
 
-```
-# Python virtual environment
-.venv/
-venv/
+> Quick test of crentials...
+>
+> `python test_cloudflare.py`
 
-# Environment variables and secrets
-.env
-.env.*
+> Chatbot (computing tutor)...
+>
+> `python test_ai.py`
 
-# Allow the example template
-!.env.example
+> Function Calling...
+>
+> `python test_function_call.py`
 
-# Python generated files
-__pycache__/
-*.py[cod]
-
-# SQLite databases
-*.db
-*.sqlite
-*.sqlite3
-
-# IDE files
-.vscode/
-```
-
-
-7. Create `cloudflare_ai.py`
-
-8. Create `test_ai.py`
-
-9. Run `python test_ai.py`

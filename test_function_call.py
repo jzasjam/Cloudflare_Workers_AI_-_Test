@@ -230,12 +230,9 @@ def decode_tool_arguments(raw_arguments):
     # First try standard JSON (object or array)
     try:
         decoded = json.loads(raw_arguments)
-
         if isinstance(decoded, list):
             return decoded
-
         return [decoded]
-
     except json.JSONDecodeError:
         pass
 
@@ -245,29 +242,30 @@ def decode_tool_arguments(raw_arguments):
     arguments_list = []
 
     while position < len(raw_arguments):
-
         while (
             position < len(raw_arguments)
             and raw_arguments[position].isspace()
         ):
             position += 1
-
         if position == len(raw_arguments):
             break
-
         arguments, position = decoder.raw_decode(
             raw_arguments, position
         )
-
         arguments_list.append(arguments)
-
     return arguments_list
 
+
+
+# ------------------------------------------------
+# 4. MAIN LOOP TO INTERACT WITH GEMMA
+# ------------------------------------------------
 while True:
+
     print("\n\n--- GEMMA UNIVERSITY MODULE LOOKUP ---\n")
     print("Ctrl+C to exit at any time.\n")
     # ------------------------------------------------
-    # 4. START THE CONVERSATION
+    # 4a. START THE CONVERSATION: Present examples and ask for a question
     # ------------------------------------------------
     print("Example: Ask Gemma about a university module [COMP101, COMP102 or COMP103] and it will use the module lookup tool to answer.")
     print("Example Questions:")
@@ -285,6 +283,8 @@ while True:
     if not prompt:
         prompt = "What assessment does COMP101 have and who teaches it?"
 
+
+    # Set up the initial messages for the conversation with Gemma
     messages = [
         {
             "role": "system",

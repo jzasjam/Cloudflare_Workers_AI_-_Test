@@ -184,6 +184,13 @@ def ask_gemma(messages, available_tools=None):
 # 4. START THE CONVERSATION
 # ------------------------------------------------
 print("Example: Ask Gemma about a university module [COMP101, COMP102 or COMP103] and it will use the module lookup tool to answer.")
+print("Example Questions:")
+print("- What is the name of the module COMP101?")
+print("- Who teaches the module COMP102?")
+print("- What assessment does COMP103 have and who teaches it?")
+print("- Which modules does Jon teach and what are their assessments?")
+print("- What is the code for the Database module?")
+
 prompt = input("Enter a question for Gemma (or press Enter to use the default question): ")
 if not prompt:
     prompt = "What assessment does COMP101 have and who teaches it?"

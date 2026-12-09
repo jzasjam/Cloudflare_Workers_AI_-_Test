@@ -61,14 +61,39 @@ CLOUDFLARE_ACCOUNT_ID=your_actual_account_id
 
 ## NOTES
 
+Each user has '10,000' free 'Neurons' per day (which equate to compute). *"Neurons are our way of measuring AI outputs across different models, representing the GPU compute needed to perform your request."* (https://developers.cloudflare.com/workers-ai/platform/pricing/#what-are-neurons)
+
+All limits reset daily at 00:00 UTC. If you exceed any one of the above limits, further operations will fail with an error.
+
+[FYI] On 'Workers Paid' [upgraded package], you would be charged at $0.011 / 1,000 Neurons for any usage above the free allocation of 10,000 Neurons per day. Pricing/Neurons cost for models at https://developers.cloudflare.com/workers-ai/platform/pricing/#llm-model-pricing
+
 ### Function Calling example uses [Gemma 4](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/)
 
 Alternative models can be found at: https://developers.cloudflare.com/workers-ai/models/?capabilities=Function+calling (or log in and also fiter for *Cloudflare hosted models*)
 
-> [@cf/google/gemma-4-26b-a4b-it](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/) = $0.10 per M input tokens, $0.30 per M output tokens
+#### Example Model Usage Costs
+Pricing/Neurons cost for models at https://developers.cloudflare.com/workers-ai/platform/pricing/#llm-model-pricing
 
-> [@cf/ibm-granite/granite-4.0-h-micro](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) = $0.017 per M input tokens, $0.112 per M output tokens
+> [@cf/google/gemma-4-26b-a4b-it](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/)
+> - $0.10 per M input tokens
+> - $0.30 per M output tokens
+> - 9091 neurons per M input tokens
+> - 27273 neurons per M output tokens
 
-> [@cf/openai/gpt-oss-20b](https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/) = $0.20 per M input tokens, $0.30 per M output tokens
+> [@cf/ibm-granite/granite-4.0-h-micro](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/)
+> - $0.017 per M input tokens
+> - $0.112 per M output tokens
+> - 1542 neurons per M input tokens
+> - 10158 neurons per M output tokens
 
-> [@cf/openai/gpt-oss-120b](https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/) = $0.35 per M input tokens, $0.75 per M output tokens
+> [@cf/openai/gpt-oss-20b](https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/)
+> - $0.20 per M input tokens
+> - $0.30 per M output tokens
+> - 18182 neurons per M input tokens
+> - 27273 neurons per M output tokens
+
+> [@cf/openai/gpt-oss-120b](https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/)
+> - $0.35 per M input tokens
+> - $0.75 per M output tokens
+> - 31818 neurons per M input tokens
+> - 68182 neurons per M output tokens

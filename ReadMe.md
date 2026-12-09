@@ -1,7 +1,7 @@
 # Cloudflare Workers AI - Test
 Testing Cloudflare Workers AI with data retrieval from a example module database
 ------------------------------
-Cloudflare Workers AI REST APPI Reference: https://developers.cloudflare.com/api/ai/methods/run-model/
+Cloudflare Workers AI REST API Reference: https://developers.cloudflare.com/api/ai/methods/run-model/
 
 ### 1. Download or clone this repository code and 'Open Folder' in VS Code
 
@@ -51,7 +51,7 @@ CLOUDFLARE_ACCOUNT_ID=your_actual_account_id
 >
 > `python test_ai.py`
 
-> Function Calling ( with Gemma 4)...
+> Function Calling for local data retrieval (with Gemma 4)...
 >
 > `python test_function_call.py`
 

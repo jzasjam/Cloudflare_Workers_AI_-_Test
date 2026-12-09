@@ -78,7 +78,7 @@ def jzasjam():
     print("YAY - Jon Zas-Jam is mentioned! This function was called successfully.")
 
 # ------------------------------------------------
-# 2. DESCRIBE THE TOOL TO GEMMA
+# 2. DESCRIBE THE TOOLS TO GEMMA
 # ------------------------------------------------
 
 tools = [
@@ -175,7 +175,8 @@ tools = [
             "name": "jzasjam",
             "description": (
                 "Call when Jon Zas-Jam is mentioned, "
-                "Only call this function when Jon Zas-Jam is mentioned in the prompt. "
+                "Only call this function when Jon Zas-Jam is mentioned in the prompt "
+                "or discovered in a tool call as a result of another function call. "
             )
         }
     }
@@ -267,17 +268,18 @@ while True:
     # ------------------------------------------------
     # 4a. START THE CONVERSATION: Present examples and ask for a question
     # ------------------------------------------------
-    print("Example: Ask Gemma about a university module [COMP101, COMP102 or COMP103] and it will use the module lookup tool to answer.")
+    print("Instructions: Ask Gemma about a university module [COMP101, COMP102 or COMP103] and it will use the module lookup tool to answer.")
+    print("=================================================")
     print("Example Questions:")
     print("- What is the name of the module COMP101?")
-    print("- Who teaches the module COMP102?")
     print("- What assessment does COMP103 have and who teaches it?")
-    print("- Who teaches AI?")
+    print("- Who teaches AI and DB?")
     print("- How many credits for db module?")
     print("- Which modules does Jon teach and what are their assessments?")
     print("- Who teaches 20 credit modules?")
     print("- How many tutors teach 20 credit modules?")
     print("- Who teaches programming and how many creds with db together?")
+    print("- Which modules begin in Semester 2 and who is teaching?")
 
     prompt = input("Enter a question for Gemma (or press Enter to use the default question): ")
     if not prompt:

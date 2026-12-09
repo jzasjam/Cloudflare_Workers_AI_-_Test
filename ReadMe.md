@@ -61,7 +61,7 @@ CLOUDFLARE_ACCOUNT_ID=your_actual_account_id
 
 ## NOTES
 
-Each user has '10,000' free 'Neurons' per day (which equate to compute). *"Neurons are our way of measuring AI outputs across different models, representing the GPU compute needed to perform your request."* (https://developers.cloudflare.com/workers-ai/platform/pricing/#what-are-neurons)
+Each user has '10,000' free 'Neurons' per day (which equate to compute). *"Neurons are our way of measuring AI outputs across different models *([See Below](#example-model-usage-costs))*, representing the GPU compute needed to perform your request."* (https://developers.cloudflare.com/workers-ai/platform/pricing/#what-are-neurons)
 
 All limits reset daily at 00:00 UTC. If you exceed any one of the above limits, further operations will fail with an error.
 

@@ -76,7 +76,7 @@ All limits reset daily at 00:00 UTC. If you exceed any one of the above limits, 
 
 ### Function Calling example uses [Gemma 4](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/)
 
-Alternative models can be found at: https://developers.cloudflare.com/workers-ai/models/?capabilities=Function+calling (or log in and also fiter for *Cloudflare hosted models*)
+The model is not simply interchangeable and code changes would be necesssary. Alternative models can be found at: https://developers.cloudflare.com/workers-ai/models/?capabilities=Function+calling (or log in and also fiter for *Cloudflare hosted models*). 
 
 #### Example Model Usage Costs
 Pricing/Neurons cost for models at https://developers.cloudflare.com/workers-ai/platform/pricing/#llm-model-pricing

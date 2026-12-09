@@ -69,7 +69,7 @@ def get_module_by_tutor(tutor_name):
         # It loops through the modules dictionary and checks if the tutor's name matches (case-insensitive)
         # It only adds the module code to the list if the tutor's name matches
         code for code, info in modules.items()
-        if info["Tutor"].lower() == tutor_name
+        if tutor_name in info["Tutor"].lower()
     ]
     return matching_modules
 

@@ -51,6 +51,10 @@ def get_module_information(module_code):
 # Return information about multiple modules
 def get_multiple_module_information(module_codes):
 
+    # Allow a single module code as well as a list of codes
+    if isinstance(module_codes, str):
+        module_codes = [module_codes]
+
     # This will return a list of dictionaries containing module information for each module code provided
     return [
         {
@@ -137,6 +141,7 @@ tools = [
                 "If asked which modules a tutor teaches, don't stop at first name match, "
                 "return all modules taught by that tutor or tutors with requested name."
                 "eg: If asked which modules Jon teaches, return both COMP101 and COMP104."
+                "eg: If asked how many differnt tutors exist, return the number of unique tutors in the module list."
             )
         }
     },
@@ -217,44 +222,6 @@ def ask_gemma(messages, available_tools=None):
         response.raise_for_status()
 
     return response.json()["choices"][0]["message"]
-
-# ------------------------------------------------
-# 3.b HELPER FUNCTION TO DECODE GEMMA TOOL ARGUMENTS
-# ------------------------------------------------
-def decode_tool_arguments(raw_arguments):
-
-    raw_arguments = raw_arguments.strip()
-
-    if not raw_arguments:
-        return []
-
-    # First try standard JSON (object or array)
-    try:
-        decoded = json.loads(raw_arguments)
-        if isinstance(decoded, list):
-            return decoded
-        return [decoded]
-    except json.JSONDecodeError:
-        pass
-
-    # If standard JSON fails, try concatenated JSON objects
-    decoder = json.JSONDecoder()
-    position = 0
-    arguments_list = []
-
-    while position < len(raw_arguments):
-        while (
-            position < len(raw_arguments)
-            and raw_arguments[position].isspace()
-        ):
-            position += 1
-        if position == len(raw_arguments):
-            break
-        arguments, position = decoder.raw_decode(
-            raw_arguments, position
-        )
-        arguments_list.append(arguments)
-    return arguments_list
 
 
 

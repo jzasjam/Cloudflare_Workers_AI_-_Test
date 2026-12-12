@@ -19,6 +19,9 @@ __pycache__/
 *.db
 *.sqlite
 *.sqlite3
+# Don't ignore the database file used for testing
+!data/university.db
+!university-agent/data/university.db
 
 # IDE files
 .vscode/
